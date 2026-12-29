@@ -201,6 +201,11 @@ function drawAim(){if(G.phase!=='aim'||!humanTurn())return;
  for(let i=0;i<130;i++){const sp=Math.hypot(vx,vy);if(sp<8)break;const curl=26*spin*clamp(160/(sp+60),.35,1.7);
   vx+=(-vy/sp)*curl*.055;vy+=(vx/sp)*curl*.055;const ns=Math.max(0,sp-62*.055);vx*=ns/sp;vy*=ns/sp;px+=vx*.055;py+=vy*.055;
   if(i%3===0){x.beginPath();x.arc(px,py,3.2,0,7);x.fill()}if(py<70)break}
+ // predicted resting spot at current charge: hollow ring + cross, so weight is readable before release
+ x.save();x.strokeStyle='rgba(23,90,140,.9)';x.lineWidth=2.5;x.setLineDash([5,4]);
+ x.beginPath();x.arc(px,py,STONE_R,0,7);x.stroke();x.setLineDash([]);
+ x.beginPath();x.moveTo(px-7,py);x.lineTo(px+7,py);x.moveTo(px,py-7);x.lineTo(px,py+7);x.stroke();
+ txt('rest',px,py-STONE_R-10,11,'#174a6e');x.restore();
  // target reticle + ghost stone
  x.strokeStyle=TEAMS[G.turn].col;x.lineWidth=3;x.beginPath();x.arc(aim.x,aim.y,20+Math.sin(time*5)*3,0,7);x.stroke();
  x.beginPath();x.moveTo(aim.x-30,aim.y);x.lineTo(aim.x-12,aim.y);x.moveTo(aim.x+12,aim.y);x.lineTo(aim.x+30,aim.y);
@@ -236,7 +241,11 @@ function drawHUD(){ // left: scoreboard; right: match state / controls
  const pw=G.phase==='aim'?(charging?power:.52):0;const pg=x.createLinearGradient(932,0,1204,0);
  pg.addColorStop(0,'#2ecc71');pg.addColorStop(.62,'#ffd166');pg.addColorStop(1,'#e8442e');
  rr(932,310,272*clamp(pw,0,1),20,10);x.fillStyle=pg;x.fill();
- txt(pw<.38?'GUARD weight':pw<.66?'DRAW weight':'TAKEOUT weight',1068,346,13,'#eaf7ff','center','Georgia',false);
+ // weight-zone ticks at the guard/draw and draw/takeout boundaries, with labels under the bar
+ x.strokeStyle='rgba(10,35,55,.85)';x.lineWidth=2;
+ for(const z of[.38,.66]){x.beginPath();x.moveTo(932+272*z,306);x.lineTo(932+272*z,334);x.stroke()}
+ txt('GUARD',932+272*.19,346,11,'#9fc6dd');txt('DRAW',932+272*.52,346,11,'#9fc6dd');txt('TAKEOUT',932+272*.83,346,11,'#9fc6dd');
+ txt((pw<.38?'GUARD weight':pw<.66?'DRAW weight':'TAKEOUT weight')+'  ·  '+Math.round(pw*100)+'%',1068,280,13,'#ffd9a0','center','Georgia',false);
  panel(882,372,372,294);txt('🧊 HOW SCORING WORKS',1068,398,18,'#ffd166');
  ['Closest stone to the button','scores — one point for every','stone closer than the rival’s best.','','Hammer 🔨 = last stone of the end.','It passes to the team that','did NOT score.','','Hog line: too short = removed.','Free guards love the front! 🛡️']
   .forEach((l,i)=>txt(l,1068,432+i*24,15,'#d9eefb','center','Georgia',false))}
