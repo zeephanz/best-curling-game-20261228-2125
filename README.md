@@ -1,29 +1,28 @@
-# Aurora House — Curling Under Northern Lights
+# Aurora Sheet — Curling
 
-[![make.fun · best-curling-game-20261228-2125](https://make.fun/badge/best-curling-game-20261228-2125.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
-[![rank](https://make.fun/badge/best-curling-game-20261228-2125/zeephanz/best-curling-game-20261228-2125/rank.svg)](https://make.fun/bounty/best-curling-game-20261228-2125/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
-[![reward](https://make.fun/badge/best-curling-game-20261228-2125/zeephanz/best-curling-game-20261228-2125/reward.svg)](https://make.fun/bounty/best-curling-game-20261228-2125?utm_source=github&utm_medium=readme&utm_campaign=best-curling-game-20261228-2125)
-
-Entry for [Make the best curling game](https://make.fun/bounty/best-curling-game-20261228-2125) on make.fun.
-
-Original curling game: **Ember Foxes 🦊 vs Glacier Owls 🦉** on a top-down sheet
-with the house, brush/sweep trail, and end + hammer 🔨 + score always on screen.
+An original desktop-browser curling game: six ends, eight stones a side,
+against Mira Frost, a rival skip who ghost-simulates hundreds of candidate
+shots before every delivery. No network, no libraries — static files only.
 
 ## Play
-Open `game/index.html` in desktop Chrome (static, offline, no network), or serve
-the folder with any static server.
+Serve `game/` with any static server (`node serve.ts`, then open
+http://localhost:8080) or open `game/index.html` in desktop Chrome.
 
-- **Mouse** — aim line (dotted curl prediction)
-- **Hold mouse / SPACE, release** — charge power and deliver
-- **Q / E** — curl direction ↶ ↷ · **1 / 2 / 3** — guard / draw / takeout call
-- **Wiggle mouse / hold SPACE while sliding** — sweep 🧹 (farther + straighter)
-- **M** mute · **R** rematch · **Esc** title
+- **Aim** mouse or ←/→ · **Weight** ↑/↓ or wheel · **Turn (curl)** Q/E
+- **Shot calls** DRAW / GUARD / FREEZE / TAKEOUT set the weight
+- **Deliver** SPACE or click · **Sweep** hold SPACE/mouse + wiggle while the
+  stone slides: sweeping makes it run farther and curl less, with a visible
+  brush trail and two sweepers working the ice
+- Z house cam · F fast-forward · P pause · R restart · M mute · H help
 
-Full match flow: 6 stones per team per end, 2/4/8 ends, AI skip (3 difficulties)
-or 2-player hotseat, elastic stone collisions, hog-line and out-of-play removal,
-closest-stone scoring, hammer passes to the team that did not score, end
-scoreboard and a championship screen. All art, names and synthesized sounds
-are original; no libraries, no assets, no network requests.
+Real rules in play: hammer throws last and passes to the team that did not
+score (blank ends keep it), free-guard-zone protection for the first five
+stones, hog-line removal, and only the team holding shot rock scores.
 
-`main.ts` (Node 22) copies `game/` + `screenshots/` to `/output` and writes
-`/output/dossier.json` via the vendored `vendor/makefun-game.ts`.
+## Layout
+- `game/src/config.js` — sheet geometry, teams, tuning
+- `game/src/physics.js` — friction, curl, collisions, scoring, ghost shots
+- `game/src/ai.js` — the rival skip's shot search
+- `game/src/render.js` — pebbled ice, house, granite stones, brush trail
+- `game/src/audio.js` — synthesized WebAudio rumble, clacks, sweeping, crowd
+- `game/src/main.js` — match flow, input, ends and hammer
