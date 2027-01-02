@@ -1,6 +1,1 @@
-[
-  { "name": "1-slide.jpg", "query": "?shot=slide&freeze=1" },
-  { "name": "2-aim.jpg", "query": "?shot=aim" },
-  { "name": "3-house.jpg", "query": "?shot=house" },
-  { "name": "4-score.jpg", "query": "?shot=score" }
-]
+[{"name":"1-cover-sweep.jpg","query":"?shot=cover&seed=1"},{"name":"2-aim-draw.jpg","query":"?shot=aim&seed=1"},{"name":"3-takeout.jpg","query":"?shot=takeout&seed=1"},{"name":"4-end-score.jpg","query":"?shot=score&seed=1"}]

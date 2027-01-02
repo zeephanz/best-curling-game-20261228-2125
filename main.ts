@@ -1,9 +1,10 @@
-// Aurora Sheet — Curling (Node 22, standard library only): six ends of eight stones against
-// Mira Frost, an AI skip who ghost-simulates candidate shots, with sweeping, hammer rules,
-// free-guard-zone and hog-line enforcement, and synthesized WebAudio. The game is this
-// directory's game/ folder, plain static files a desktop browser loads offline with no
-// network request; this program copies game/ and screenshots/ beside it to /output and
-// writes /output/dossier.json with the vendored make.fun library for the judge.
+// Northlight Sheet — Championship Curling (Node 22, standard library only).
+// Ember v Glacier over eight ends: late-breaking curl, sweeping that bends
+// the line, an AI skip searching simulated shots, hammer, free-guard zone
+// and hog-line rules, all in plain static files under game/ that a desktop
+// browser loads offline. This program hands the entry in: it copies game/
+// and screenshots/ to /output and writes /output/dossier.json with the
+// vendored make.fun library, exactly the summary the judge reads.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -16,10 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
-const ENTRY_NAME = 'Aurora Sheet — Curling';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-if (!existsSync(join(here, 'game', 'index.html'))) throw new Error(`${ENTRY_NAME}: game/index.html is missing`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -37,11 +36,13 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+const entryName = 'Northlight Sheet — Championship Curling';
 try {
   writeFileSync(
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${entryName}: game, screenshots and dossier handed in.`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The

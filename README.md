@@ -1,28 +1,43 @@
-# Aurora Sheet — Curling
+# Northlight Sheet — Championship Curling
 
-An original desktop-browser curling game: six ends, eight stones a side,
-against Mira Frost, a rival skip who ghost-simulates hundreds of candidate
-shots before every delivery. No network, no libraries — static files only.
+A complete, original curling game in the browser: Ember v Glacier over
+8 ends, eight stones a side, hammer and last-stone advantage, the free
+guard zone, hog-line rule, blank ends, extra ends, and an AI skip that
+searches real simulated shots before it calls draw, guard, freeze,
+raise or takeout.
 
 ## Play
-Serve `game/` with any static server (`node serve.ts`, then open
-http://localhost:8080) or open `game/index.html` in desktop Chrome.
 
-- **Aim** mouse or ←/→ · **Weight** ↑/↓ or wheel · **Turn (curl)** Q/E
-- **Shot calls** DRAW / GUARD / FREEZE / TAKEOUT set the weight
-- **Deliver** SPACE or click · **Sweep** hold SPACE/mouse + wiggle while the
-  stone slides: sweeping makes it run farther and curl less, with a visible
-  brush trail and two sweepers working the ice
-- Z house cam · F fast-forward · P pause · R restart · M mute · H help
+Serve the folder and open the game:
 
-Real rules in play: hammer throws last and passes to the team that did not
-score (blank ends keep it), free-guard-zone protection for the first five
-stones, hog-line removal, and only the team holding shot rock scores.
+```sh
+node serve.ts
+# http://localhost:8080
+```
 
-## Layout
-- `game/src/config.js` — sheet geometry, teams, tuning
-- `game/src/physics.js` — friction, curl, collisions, scoring, ghost shots
-- `game/src/ai.js` — the rival skip's shot search
-- `game/src/render.js` — pebbled ice, house, granite stones, brush trail
-- `game/src/audio.js` — synthesized WebAudio rumble, clacks, sweeping, crowd
-- `game/src/main.js` — match flow, input, ends and hammer
+Or open `game/index.html` from any static server. No network, no build
+step, no dependencies — every file the game loads lives under `game/`.
+
+- **Mouse** aims; the dotted line is the true curl path, ghost stone and all.
+- **W/S** or the mouse wheel sets weight (guard → draw → takeout → peel).
+- **Q/E** picks in-turn or out-turn; stones break late as they slow.
+- **Space** delivers; **hold** Space or the mouse to sweep — sweeping
+  stretches the stone and holds it straighter, brush trail and all.
+- Shot-call buttons set the skip's plan; **P** pause, **M** mute, **H** help.
+- Menu offers vs-AI (Club / Provincial / World), 2-player hotseat,
+  and 4/6/8/10-end matches.
+
+## Structure
+
+- `game/src/config-rink.js` — rink geometry, teams, calls, physics constants
+- `game/src/physics-curl.js` — friction, late curl, sweeping, collisions, scoring
+- `game/src/ai-skip.js` — shot search over the true physics, position evaluation
+- `game/src/game-state.js` — ends, hammer, throwing order, free-guard rule
+- `game/src/render-sheet.js` — ice, house, stones, brush trail, scoreboard, overlays
+- `game/src/audio-rink.js` — synthesized rumble, clack, swish and chimes
+- `game/src/input-controls.js` — keyboard and mouse
+- `game/src/main-game.js` — loop, delivery, AI turn, screenshot scenes
+- `main.ts` — hands `game/` and `screenshots/` in with the dossier
+- `test-physics.mjs` — headless physics and AI-vs-AI match checks
+
+MIT licensed. Original names, art and sound throughout.
