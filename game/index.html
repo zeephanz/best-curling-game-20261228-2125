@@ -3,81 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurora Sheet — Curling</title>
-<link rel="stylesheet" href="style.css">
+<title>Northlight Sheet — Championship Curling</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main id="app">
-  <header id="scorebar" aria-label="Scoreboard">
-    <div class="brand"><span class="brand-mark">🥌</span><div><strong>AURORA SHEET</strong><small>curling under the northern lights</small></div></div>
-    <div class="score-team you"><span class="dot red"></span><div><b>YOU</b><small id="you-stones">8 stones</small></div><strong id="score-you">0</strong></div>
-    <div class="score-mid">
-      <div id="end-label">END 1 / 6</div>
-      <div id="hammer-label">🔨 HAMMER: YOU</div>
-      <div id="turn-label">Your delivery</div>
-    </div>
-    <div class="score-team rival"><strong id="score-rival">0</strong><div class="right"><b>MIRA FROST</b><small id="rival-stones">8 stones</small></div><span class="dot gold"></span></div>
-    <div class="head-btns">
-      <button id="btn-camera" title="House cam (Z)">⌂ House</button>
-      <button id="btn-sound" title="Sound (M)">♪ On</button>
-      <button id="btn-help" title="Help (H)">? Help</button>
-    </div>
-  </header>
-
-  <section id="stage">
-    <canvas id="game" width="1280" height="600" aria-label="Curling sheet seen from above"></canvas>
-    <div id="call-banner" hidden></div>
-    <div id="overlay">
-      <div class="card" id="menu-card">
-        <h1>🥌 AURORA SHEET</h1>
-        <p class="tag">Six ends. Eight stones each. One hammer.<br>Out-curl Mira Frost under the northern lights.</p>
-        <div class="how">
-          <p><b>🎯 Aim</b> mouse / ← → &nbsp;·&nbsp; <b>Weight</b> ↑ ↓ / wheel &nbsp;·&nbsp; <b>Turn (curl)</b> Q / E</p>
-          <p><b>Deliver</b> SPACE or click &nbsp;·&nbsp; <b>Sweep!</b> hold SPACE + wiggle mouse while it slides — sweeping makes it run farther &amp; straighter</p>
-          <p>Closest stone to the button scores. Guards in the gold zone are protected early. The hammer throws last — guard it well.</p>
-        </div>
-        <div class="diff-row" role="group" aria-label="Difficulty">
-          <button data-diff="rookie">🌱 Rookie</button>
-          <button data-diff="club" class="selected">🏆 Club</button>
-          <button data-diff="pro">👑 Pro Skip</button>
-        </div>
-        <button id="btn-play" class="big">▶ &nbsp;Take the ice</button>
-        <p class="keys">Z house cam · F fast-forward · P pause · R restart · M mute</p>
-      </div>
-      <div class="card" id="end-card" hidden>
-        <h2 id="end-title">End 1 complete</h2>
-        <p id="end-detail"></p>
-        <table id="score-table" aria-label="Score by end"></table>
-        <button id="btn-next-end" class="big">Next end →</button>
-      </div>
-    </div>
-  </section>
-
-  <footer id="controls">
-    <div class="calls" role="group" aria-label="Shot call">
-      <button data-call="draw" class="selected">🎯 DRAW</button>
-      <button data-call="guard">🛡 GUARD</button>
-      <button data-call="freeze">🧊 FREEZE</button>
-      <button data-call="takeout">💥 TAKEOUT</button>
-    </div>
-    <div class="meters">
-      <label>WEIGHT <b id="weight-val">386</b>
-        <span class="meter"><i id="weight-fill"></i><em class="tick" style="left:38%"></em><em class="tick" style="left:82%"></em></span>
-        <small>guard · draw · takeout</small></label>
-      <label>TURN <b id="spin-val">in-turn →</b>
-        <span class="meter spin"><i id="spin-fill"></i></span>
-        <small>Q / E curls the stone late</small></label>
-      <label>SWEEP <b id="sweep-val">0%</b>
-        <span class="meter sweep"><i id="sweep-fill"></i></span>
-        <small>hold SPACE + wiggle</small></label>
-    </div>
-    <div class="deliver-box">
-      <div id="hint">Aim with the mouse, then deliver.</div>
-      <button id="btn-deliver" class="big">🥌 DELIVER&nbsp; <small>SPACE</small></button>
-    </div>
-    <ol id="shot-log" aria-label="Shot log"></ol>
-  </footer>
+<main id="arena-shell">
+  <canvas id="curling-canvas" width="1280" height="720" aria-label="Northlight Sheet curling game"></canvas>
+  <div id="screen-reader-status" aria-live="polite"></div>
 </main>
-<script type="module" src="src/main.js"></script>
+<script type="module" src="src/main-game.js"></script>
 </body>
 </html>
